@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#6f94ab" />
+    <meta
+      name="description"
+      content="Интерактивная лаборатория многослойного объёмного стекла с физически последовательным преломлением света."
+    />
+    <title>Лаборатория объёмного стекла</title>
+    <link rel="preload" href="/assets/real-estate-interior-BtZQNTd8.jpg" as="image" />
+    <link rel="preload" href="/assets/manrope-600-DBphNC1-.ttf" as="font" type="font/ttf" crossorigin />
+    <script type="module" crossorigin src="/assets/laboratory-BWAkGJu3.js"></script>
+    <link rel="modulepreload" crossorigin href="/assets/liquid-glass-7Zs2nyDM.js">
+    <link rel="stylesheet" crossorigin href="/assets/laboratory-CLMq9hJL.css">
+  </head>
+  <body>
+    <main class="glass-stage is-inspector-open" aria-label="Лаборатория многослойного стекла">
+      <canvas class="glass-canvas" id="glass-canvas" aria-hidden="true"></canvas>
+
+      <section class="button-grid" aria-label="Демонстрационные стеклянные элементы">
+        <button class="glass-button glass-button--dark" type="button">
+          <span class="glass-button__label">Проверка 1</span>
+        </button>
+
+        <button class="glass-button glass-button--blue" type="button">
+          <span class="glass-button__label">Проверка 2</span>
+        </button>
+
+        <div
+          class="glass-object glass-object--star"
+          role="img"
+          aria-label="Объёмная стеклянная звезда"
+        ></div>
+
+        <div
+          class="glass-object glass-object--infinity"
+          role="img"
+          aria-label="Объёмная стеклянная лента бесконечности"
+        ></div>
+      </section>
+
+      <aside class="glass-inspector" id="glass-inspector" data-open="true" aria-label="Настройки стекла">
+        <header class="glass-inspector__header">
+          <div class="glass-inspector__heading">
+            <span class="glass-inspector__eyebrow">Оптическая лаборатория</span>
+            <strong>Volumetric Glass</strong>
+          </div>
+          <button
+            class="glass-inspector__toggle"
+            id="inspector-toggle"
+            type="button"
+            aria-controls="inspector-body"
+            aria-expanded="true"
+            aria-label="Свернуть настройки"
+          >
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M4 7h10M18 7h2M4 17h2M10 17h10M14 4v6M6 14v6" />
+            </svg>
+          </button>
+        </header>
+
+        <div class="glass-inspector__body" id="inspector-body">
+          <div class="render-status" aria-live="polite">
+            <span class="render-status__dot"></span>
+            <span>Последовательная оптика</span>
+            <output id="pass-count">5 проходов</output>
+          </div>
+
+          <div class="inspector-grid inspector-grid--element">
+            <label class="select-field">
+              <span>Элемент</span>
+              <select id="element-select" aria-label="Выбрать стеклянный элемент"></select>
+            </label>
+            <label class="select-field">
+              <span>Слой</span>
+              <select id="layer-select" aria-label="Выбрать слой стекла"></select>
+            </label>
+          </div>
+
+          <div class="layer-actions">
+            <button id="add-layer" type="button">＋ Добавить слой</button>
+            <button id="remove-layer" type="button">Удалить</button>
+          </div>
+
+          <div class="stack-presets" aria-label="Тест количества слоёв">
+            <span>Тест стека</span>
+            <div>
+              <button type="button" data-stack-count="1">1×</button>
+              <button type="button" data-stack-count="2">2×</button>
+              <button type="button" data-stack-count="4">4×</button>
+              <button type="button" data-stack-count="8">8×</button>
+            </div>
+          </div>
+
+          <section class="control-group control-group--global" aria-labelledby="global-title">
+            <div class="control-group__title" id="global-title">
+              <span>Сцена</span>
+              <small>для всех элементов</small>
+            </div>
+            <div id="global-controls"></div>
+          </section>
+
+          <div id="layer-controls"></div>
+
+          <section class="control-group" aria-labelledby="tint-title">
+            <div class="control-group__title" id="tint-title">
+              <span>Цвет материала</span>
+              <small>тон пропускаемого света</small>
+            </div>
+            <label class="color-field">
+              <input id="tint-color" type="color" value="#a8ddff" />
+              <span id="tint-value">#A8DDFF</span>
+            </label>
+          </section>
+        </div>
+      </aside>
+    </main>
+
+  </body>
+</html>

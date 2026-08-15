@@ -1,0 +1,406 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#172d38" />
+    <meta
+      name="description"
+      content="Универсальная композиция объёмного стекла: живые списки, формы, ползунки и произвольные объекты."
+    />
+    <title>Оптическое стекло — универсальная композиция</title>
+    <link rel="preload" href="/assets/real-estate-interior-BtZQNTd8.jpg" as="image" />
+    <link rel="preload" href="/assets/manrope-600-DBphNC1-.ttf" as="font" type="font/ttf" crossorigin />
+    <script type="module" crossorigin src="/assets/universal-DRrPPkEw.js"></script>
+    <link rel="modulepreload" crossorigin href="/assets/liquid-glass-7Zs2nyDM.js">
+    <link rel="stylesheet" crossorigin href="/assets/universal-BGZeTcGk.css">
+  </head>
+  <body>
+    <main class="universal-stage" aria-labelledby="page-title">
+      <canvas id="universal-canvas" class="universal-canvas" aria-hidden="true"></canvas>
+
+      <header class="topbar">
+        <div>
+          <span class="eyebrow">Volumetric optics · composition engine</span>
+          <h1 id="page-title">Любой интерфейс — из живого стекла</h1>
+        </div>
+        <div class="topbar-side">
+          <output id="runtime-status" class="runtime-status" aria-live="polite">Запуск оптики…</output>
+          <div class="menu-triggers" aria-label="Меню демонстрации">
+            <button
+              id="material-menu-trigger"
+              class="top-action"
+              type="button"
+              data-optical-glass="control"
+              data-glass-shape="pill"
+              data-glass-depth="42"
+              data-glass-layer="12"
+            >Материал</button>
+            <button
+              id="quick-menu-trigger"
+              class="top-action top-action--icon"
+              type="button"
+              aria-label="Быстрые действия"
+              data-optical-glass="control"
+              data-glass-shape="pill"
+              data-glass-depth="46"
+              data-glass-layer="12"
+            >•••</button>
+            <button
+              id="settings-menu-trigger"
+              class="top-action top-action--primary"
+              type="button"
+              data-optical-glass="control"
+              data-glass-shape="pill"
+              data-glass-depth="54"
+              data-glass-layer="12"
+            >Настройки</button>
+          </div>
+        </div>
+      </header>
+
+      <section
+        id="material-menu"
+        class="material-menu"
+        data-optical-glass="panel"
+        data-glass-shape="soft"
+        data-glass-depth="72"
+        data-glass-layer="14"
+        role="menu"
+        aria-label="Быстрый выбор материала"
+        hidden
+      >
+        <span class="section-kicker">Popover</span>
+        <button type="button" role="menuitem" data-material-quick="clear">Чистое стекло</button>
+        <button type="button" role="menuitem" data-material-quick="matte">Мягкая матовость</button>
+        <button type="button" role="menuitem" data-material-quick="color">Цветная масса</button>
+      </section>
+
+      <nav
+        id="quick-menu"
+        class="quick-menu"
+        data-optical-glass="clear"
+        data-glass-shape="pill"
+        data-glass-depth="58"
+        data-glass-layer="14"
+        aria-label="Орбитальное меню"
+        hidden
+      >
+        <button type="button" data-quick-action="texture">Фактура</button>
+        <button type="button" data-quick-action="layers">3 слоя</button>
+        <button type="button" data-quick-action="sensor">Наклон</button>
+      </nav>
+
+      <section class="workspace" aria-label="Демонстрация универсальных стеклянных элементов">
+        <aside
+          class="object-panel"
+          data-optical-glass="panel"
+          data-glass-depth="68"
+          data-glass-matte="0.22"
+          data-glass-parallax="5.2"
+          data-glass-tilt="3.7"
+          data-glass-layer="0"
+        >
+          <header class="panel-heading">
+            <div>
+              <span class="section-kicker">Динамический DOM</span>
+              <h2>Композиция</h2>
+            </div>
+            <span class="counter" id="object-count">3</span>
+          </header>
+
+          <div
+            class="glass-rule"
+            data-optical-glass="line"
+            data-glass-shape="line"
+            data-glass-depth="18"
+            data-glass-layer="1"
+            aria-hidden="true"
+          ></div>
+
+          <nav class="object-list" id="object-list" aria-label="Список объектов">
+            <button
+              class="object-item is-active"
+              type="button"
+              aria-pressed="true"
+              data-optical-glass="list-row"
+              data-glass-shape="pill"
+              data-glass-layer="2"
+              data-glass-tint="#9bdcff"
+            >
+              <span class="object-icon">01</span>
+              <span><strong>Карточка дома</strong><small>контейнер + контент</small></span>
+            </button>
+            <button
+              class="object-item"
+              type="button"
+              aria-pressed="false"
+              data-optical-glass="list-row"
+              data-glass-shape="pill"
+              data-glass-layer="2"
+            >
+              <span class="object-icon">02</span>
+              <span><strong>Фильтр квартир</strong><small>форма и значения</small></span>
+            </button>
+            <button
+              class="object-item"
+              type="button"
+              aria-pressed="false"
+              data-optical-glass="list-row"
+              data-glass-shape="pill"
+              data-glass-layer="2"
+            >
+              <span class="object-icon">03</span>
+              <span><strong>Лента объектов</strong><small>живой список</small></span>
+            </button>
+          </nav>
+
+          <button
+            id="add-object"
+            class="add-object"
+            type="button"
+            data-optical-glass="control"
+            data-glass-shape="pill"
+            data-glass-depth="38"
+            data-glass-layer="2"
+          >
+            <span>＋</span> Добавить элемент
+          </button>
+        </aside>
+
+        <article
+          class="preview-panel"
+          data-optical-glass="clear"
+          data-glass-shape="soft"
+          data-glass-depth="92"
+          data-glass-refraction="1.24"
+          data-glass-layers="3"
+          data-glass-layer-separation="5.4"
+          data-glass-parallax="6.4"
+          data-glass-tilt="4.4"
+          data-glass-layer="0"
+        >
+          <header class="preview-heading">
+            <div>
+              <span class="section-kicker">Любая вложенность</span>
+              <h2 id="preview-title">Дом на набережной</h2>
+            </div>
+            <span
+              class="status-chip"
+              data-optical-glass="control"
+              data-glass-shape="pill"
+              data-glass-depth="36"
+              data-glass-layer="3"
+            >готово</span>
+          </header>
+
+          <div class="artboard" aria-label="Произвольные стеклянные формы">
+            <div
+              class="glass-orb"
+              data-optical-glass="dense"
+              data-glass-shape="pebble"
+              data-glass-depth="132"
+              data-glass-tint="#83d8ff"
+              data-glass-layer="2"
+              aria-hidden="true"
+            ></div>
+            <div class="freeform-mark" role="img" aria-label="Свободная SVG-форма из стекла"></div>
+            <div
+              class="art-line art-line--one"
+              data-optical-glass="line"
+              data-glass-shape="line"
+              data-glass-layer="3"
+              aria-hidden="true"
+            ></div>
+            <div
+              class="art-line art-line--two"
+              aria-hidden="true"
+            ></div>
+            <div class="art-copy">
+              <span>Сценарий 04</span>
+              <strong>DOM остаётся<br />настоящим</strong>
+              <p>Стекло отвечает за материал, а браузер — за доступность и поведение.</p>
+            </div>
+          </div>
+
+          <footer class="preview-footer">
+            <div><span>Объектов</span><strong id="element-total">—</strong></div>
+            <div><span>Проходов</span><strong id="pass-total">—</strong></div>
+            <div><span>Буфер</span><strong id="precision-value">—</strong></div>
+          </footer>
+        </article>
+
+        <form
+          id="settings-menu"
+          class="controls-panel"
+          data-optical-glass="frosted"
+          data-glass-shape="soft"
+          data-glass-depth="76"
+          data-glass-matte="0.3"
+          data-glass-layer="0"
+          aria-label="Функциональные стеклянные элементы"
+          hidden
+        >
+          <header class="panel-heading">
+            <div>
+              <span class="section-kicker">Нативные контролы</span>
+              <h2>Свойства</h2>
+            </div>
+            <button id="settings-close" class="panel-close" type="button" aria-label="Закрыть настройки">×</button>
+          </header>
+
+          <label
+            class="search-field"
+            data-optical-glass="control"
+            data-glass-shape="pill"
+            data-glass-depth="42"
+            data-glass-layer="2"
+          >
+            <span aria-hidden="true">⌕</span>
+            <input id="title-input" type="text" value="Дом на набережной" aria-label="Название объекта" />
+          </label>
+
+          <fieldset class="control-block">
+            <legend>Тип поверхности</legend>
+            <div class="segments" aria-label="Тип поверхности">
+              <button type="button" aria-pressed="true" data-mode="clear" data-optical-glass="control" data-glass-layer="2">Чистое</button>
+              <button type="button" aria-pressed="false" data-mode="matte" data-optical-glass="control" data-glass-layer="2">Матовое</button>
+              <button type="button" aria-pressed="false" data-mode="dense" data-optical-glass="control" data-glass-layer="2">Плотное</button>
+            </div>
+          </fieldset>
+
+          <label class="range-control" for="depth-control">
+            <span><strong>Толщина</strong><output id="depth-output">92 px</output></span>
+            <span
+              class="glass-range"
+              data-optical-glass="line"
+              data-glass-shape="line"
+              data-glass-depth="22"
+              data-glass-layer="2"
+            >
+              <input id="depth-control" type="range" min="16" max="220" value="92" />
+              <span
+                class="glass-range__thumb"
+                data-optical-glass="control"
+                data-glass-shape="pill"
+                data-glass-depth="58"
+                data-glass-tint="#8ddcff"
+                data-glass-layer="4"
+                aria-hidden="true"
+              ></span>
+            </span>
+            <span class="range-limits" aria-hidden="true"><small>16 px</small><small>220 px</small></span>
+          </label>
+
+          <label class="range-control" for="rounding-control">
+            <span><strong>Скругление</strong><output id="rounding-output">34%</output></span>
+            <input id="rounding-control" class="native-range" type="range" min="5" max="50" value="34" />
+            <span class="range-limits" aria-hidden="true"><small>строго</small><small>галька</small></span>
+          </label>
+
+          <div class="color-control">
+            <label for="tint-color"><strong>Цвет стеклянной массы</strong></label>
+            <input id="tint-color" type="color" value="#6bbcff" aria-label="Цвет стекла" />
+          </div>
+
+          <label class="range-control" for="tint-strength-control">
+            <span><strong>Интенсивность цвета</strong><output id="tint-strength-output">35%</output></span>
+            <input id="tint-strength-control" class="native-range" type="range" min="0" max="320" value="35" />
+            <span class="range-limits" aria-hidden="true"><small>бесцветное</small><small>плотный цвет</small></span>
+          </label>
+
+          <label class="range-control" for="texture-control">
+            <span><strong>Фактура материала</strong><output id="texture-output">1.0×</output></span>
+            <input id="texture-control" class="native-range" type="range" min="0" max="3" step="0.1" value="1" />
+            <span class="range-limits" aria-hidden="true"><small>гладкое</small><small>выраженный рельеф</small></span>
+          </label>
+
+          <label class="range-control" for="rear-control">
+            <span><strong>Неровность задней стороны</strong><output id="rear-output">0.8×</output></span>
+            <input id="rear-control" class="native-range" type="range" min="0" max="2" step="0.1" value="0.8" />
+            <span class="range-limits" aria-hidden="true"><small>ровная</small><small>ручная отливка</small></span>
+          </label>
+
+          <label class="range-control" for="parallax-control">
+            <span><strong>Движение группы</strong><output id="parallax-output">6.4 px</output></span>
+            <input id="parallax-control" class="native-range" type="range" min="0" max="14" step="0.2" value="6.4" />
+            <span class="range-limits" aria-hidden="true"><small>статично</small><small>выраженно</small></span>
+          </label>
+
+          <label class="range-control" for="coupling-control">
+            <span><strong>Связность вложений</strong><output id="coupling-output">70%</output></span>
+            <input id="coupling-control" class="native-range" type="range" min="20" max="100" value="70" />
+            <span class="range-limits" aria-hidden="true"><small>независимо</small><small>единая группа</small></span>
+          </label>
+
+          <label class="range-control" for="content-depth-control">
+            <span><strong>Глубина содержимого</strong><output id="content-depth-output">1.4 px</output></span>
+            <input id="content-depth-control" class="native-range" type="range" min="0" max="4" step="0.1" value="1.4" />
+            <span class="range-limits" aria-hidden="true"><small>на поверхности</small><small>глубже в массе</small></span>
+          </label>
+
+          <fieldset class="control-block menu-style-control">
+            <legend>Способ появления меню</legend>
+            <div class="segments" aria-label="Способ появления меню">
+              <button type="button" aria-pressed="false" data-menu-style="popover">Popover</button>
+              <button type="button" aria-pressed="true" data-menu-style="drawer">Drawer</button>
+              <button type="button" aria-pressed="false" data-menu-style="orbit">Orbit</button>
+            </div>
+          </fieldset>
+
+          <div class="sensor-control">
+            <span><strong>Наклон телефона</strong><small id="sensor-status">Автоматически на поддерживаемых устройствах</small></span>
+            <button id="sensor-button" type="button">Калибровать</button>
+          </div>
+
+          <label class="switch-row">
+            <span><strong>Живая реакция</strong><small>свет следует за курсором</small></span>
+            <span
+              class="glass-switch"
+              data-optical-glass="control"
+              data-glass-shape="pill"
+              data-glass-depth="34"
+              data-glass-layer="2"
+            >
+              <input id="motion-control" type="checkbox" checked aria-label="Живая реакция" />
+              <span
+                class="glass-switch__thumb"
+                data-optical-glass="control"
+                data-glass-shape="pill"
+                data-glass-depth="52"
+                data-glass-tint="#9fffd5"
+                data-glass-layer="4"
+                aria-hidden="true"
+              ></span>
+            </span>
+          </label>
+
+          <div class="progress-block">
+            <span><strong>Готовность композиции</strong><output id="progress-output">78%</output></span>
+            <div
+              class="progress-track"
+              data-optical-glass="line"
+              data-glass-shape="line"
+              data-glass-depth="18"
+              data-glass-layer="2"
+            >
+              <div class="progress-value"></div>
+            </div>
+          </div>
+
+          <button
+            id="apply-button"
+            class="apply-button"
+            type="button"
+            data-optical-glass="control"
+            data-glass-shape="pill"
+            data-glass-depth="64"
+            data-glass-tint="#86d8ff"
+            data-glass-layer="3"
+          >Применить композицию</button>
+        </form>
+      </section>
+    </main>
+
+  </body>
+</html>
